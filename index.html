@@ -1,0 +1,2152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MedPrep · Block-L · Minor Subjects</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5fafd;
+            color: #15304c;
+            line-height: 1.5;
+            min-height: 100vh;
+            scroll-behavior: smooth;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .progress-sticky {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #f5fafd;
+            padding-top: 5px;
+            padding-bottom: 5px;
+            margin-bottom: 25px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        .main-header {
+            background: #0a2c48;
+            color: white;
+            width: 100%;
+            padding: 20px 0;
+            box-shadow: 0 12px 28px -10px rgba(10, 44, 72, 0.8);
+            margin-bottom: 20px;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo-wrapper {
+            background: white;
+            padding: 8px 28px;
+            border-radius: 80px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #1ecbe1;
+            transition: transform 0.2s ease;
+        }
+
+        .logo-wrapper:hover {
+            transform: scale(1.02);
+        }
+
+        .logo-img {
+            height: 65px;
+            width: auto;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+        }
+
+        .pill-nav {
+            display: flex;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 6px 16px;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(30, 203, 225, 0.5);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .pill-nav span {
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: white;
+            letter-spacing: 0.3px;
+        }
+
+        .pill-nav i {
+            color: #1ecbe1;
+            margin-right: 6px;
+        }
+
+        /* ========== SCORE PANEL - DARK BLUE & CYAN THEME ========== */
+        .score-panel {
+            background: #0a2c48;
+            border-radius: 60px;
+            padding: 16px 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 18px -6px rgba(10, 44, 72, 0.5);
+            border: 1px solid #1ecbe1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .score-panel.hidden-panel {
+            display: none;
+        }
+
+        .score-title {
+            font-family: 'Outfit', sans-serif;
+            color: #1ecbe1;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .score-title i {
+            color: #1ecbe1;
+        }
+
+        .score-value {
+            background: #1ecbe1;
+            color: #0a2c48;
+            padding: 6px 20px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 0.3px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* ========== PROGRESS BAR - DARK BLUE & CYAN THEME ========== */
+        .progress-bar {
+            background: #0a2c48;
+            border-radius: 40px;
+            padding: 12px 20px;
+            border: 1px solid #1ecbe1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .progress-text {
+            font-weight: 600;
+            color: #ffffff;
+            font-size: 0.9rem;
+        }
+
+        .progress-text i {
+            color: #1ecbe1;
+            margin-right: 6px;
+        }
+
+        .progress-fill {
+            height: 10px;
+            background: #1ecbe1;
+            border-radius: 20px;
+            width: 0%;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 4px #1ecbe1;
+        }
+
+        .progress-bg {
+            flex-grow: 1;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            height: 10px;
+            min-width: 100px;
+        }
+
+        #scorePreview {
+            color: #1ecbe1;
+            font-weight: 600;
+        }
+
+        /* ========== MCQ CARD STYLES ========== */
+        .mcq-card {
+            background: white;
+            border-radius: 24px;
+            padding: 22px;
+            margin-bottom: 25px;
+            border: 1px solid #cde1f0;
+            box-shadow: 0 6px 14px -6px #aac9e2;
+            transition: all 0.2s ease;
+        }
+
+        .mcq-card:hover {
+            box-shadow: 0 10px 20px -8px #aac9e2;
+        }
+
+        .mcq-card.correct-ans {
+            border-left: 8px solid #10b981;
+            background: #f0fdf4;
+        }
+
+        .mcq-card.wrong-ans {
+            border-left: 8px solid #f44336;
+            background: #fff3f5;
+        }
+
+        .mcq-card.unanswered-ans {
+            border-left: 8px solid #ff9800;
+            background: #fff8e7;
+        }
+
+        .q-num {
+            font-weight: 700;
+            color: #0a2c48;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 18px;
+            color: #1a3a5a;
+            line-height: 1.6;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .option {
+            background: #f1f9ff;
+            padding: 12px 18px;
+            border-radius: 40px;
+            border: 1px solid #c3dcf2;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+
+        .option:hover {
+            background: #d7ecfd;
+            border-color: #1ecbe1;
+            transform: translateX(3px);
+        }
+
+        .option.selected {
+            background: #1ecbe1;
+            color: #0a2c48;
+            border-color: #0a2c48;
+            font-weight: 600;
+        }
+
+        .option.correct-option {
+            background: #10b981;
+            color: white;
+            border-color: #0e6e4a;
+            font-weight: 600;
+            pointer-events: none;
+        }
+
+        .option.wrong-option {
+            background: #f8d7da;
+            color: #721c24;
+            border-color: #f5c6cb;
+            pointer-events: none;
+        }
+
+        .explanation-box {
+            margin-top: 20px;
+            background: #f4f9ff;
+            padding: 16px 20px;
+            border-radius: 20px;
+            border-left: 5px solid #0a2c48;
+            display: none;
+            font-size: 0.9rem;
+        }
+
+        .explanation-box.show {
+            display: block;
+        }
+
+        .exp-title {
+            font-weight: 700;
+            color: #0a2c48;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .submit-wrapper {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0 50px;
+        }
+
+        .primary-btn {
+            padding: 14px 36px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            background: #0a2c48;
+            color: white;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .primary-btn:hover {
+            background: #1ecbe1;
+            color: #0a2c48;
+            transform: scale(1.02);
+        }
+
+        .primary-btn.disabled-btn,
+        .primary-btn:disabled {
+            background: #9aaebf;
+            color: #f0f4f8;
+            cursor: not-allowed;
+            transform: none;
+            pointer-events: none;
+        }
+
+        .footer {
+            background: #0a2c48;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-top: 4px solid #1ecbe1;
+            margin-top: 20px;
+        }
+
+        .footer i {
+            color: #1ecbe1;
+        }
+
+        .footer p {
+            font-weight: 700;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 15px; }
+            .header-inner { padding: 0 15px; flex-direction: column; text-align: center; }
+            .logo-wrapper { padding: 6px 20px; }
+            .logo-img { height: 50px; }
+            .pill-nav { padding: 5px 12px; gap: 6px; }
+            .pill-nav span { font-size: 0.75rem; }
+            .score-panel { padding: 14px 18px; flex-direction: column; text-align: center; border-radius: 30px; }
+            .score-title { font-size: 1rem; justify-content: center; }
+            .score-value { font-size: 1rem; padding: 5px 16px; }
+            .options { gap: 10px; }
+            .option { padding: 10px 16px; font-size: 0.85rem; }
+            .question-text { font-size: 0.95rem; }
+            .mcq-card { padding: 18px; }
+            .primary-btn { padding: 12px 28px; font-size: 0.9rem; }
+            .progress-bar { flex-direction: column; text-align: center; }
+            .progress-bg { width: 100%; min-width: auto; }
+            .footer { padding: 16px 20px; }
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 0 12px; }
+            .header-inner { padding: 0 12px; }
+            .logo-wrapper { padding: 5px 16px; }
+            .logo-img { height: 42px; }
+            .mcq-card { padding: 15px; border-radius: 20px; }
+            .question-text { font-size: 0.9rem; }
+            .option { padding: 8px 14px; font-size: 0.8rem; }
+            .explanation-box { padding: 12px 15px; font-size: 0.85rem; }
+            .score-value { font-size: 0.9rem; }
+            .footer { padding: 14px 16px; }
+            .footer i { font-size: 1.2rem; }
+            .footer div:first-child { margin-bottom: 8px !important; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="main-header">
+    <div class="header-inner">
+        <div class="logo-wrapper">
+            <img src="Gemini_Generated_Image_n3wf4vn3wf4vn3wf.jpg" alt="MedPrep Logo" class="logo-img">
+        </div>
+        <div class="pill-nav">
+            <span><i class="fas fa-file-alt"></i>Block-L</span>
+            <span><i class="fas fa-book-open"></i>Minor Subjects</span>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <div id="scorePanelContainer" class="score-panel hidden-panel"></div>
+
+    <div class="progress-sticky">
+        <div class="progress-bar">
+            <span class="progress-text"><span id="progressText">0/0 Answered</span></span>
+            <div class="progress-bg">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            <span class="progress-text" id="scorePreview"></span>
+        </div>
+    </div>
+
+    <div id="mcqContent"></div>
+</div>
+
+<footer class="footer">
+    <div style="margin-bottom: 8px;">
+        <i class="fas fa-user-md" style="font-size: 1.5rem; color: #1ecbe1;"></i>
+    </div>
+    <p style="font-weight: 700; margin: 0; font-size: 0.85rem;">© MedPrep · All Rights Reserved.</p>
+</footer>
+
+<script>
+    // ============================================================
+    // MINOR SUBJECTS MCQs - Block-L
+    // PASTE YOUR QUESTIONS INSIDE THE ARRAY BELOW
+    // ============================================================
+
+        
+		
+		
+		
+		
+		
+		const questions = [
+    // ==================== PEDIATRICS (MCQs 1-15) ====================
+
+    // Q1 - Scenario (Correct: A) - ApGN
+    {
+        "id": 1,
+        "question": "An 8-year-old boy presents with gross hematuria, periorbital edema, and oliguria one week after recovering from a streptococcal throat infection. His blood pressure is 145/95 mmHg. Urinalysis reveals dysmorphic RBCs and red blood cell casts. Which of the following is the most likely diagnosis, and what is the most appropriate initial management for his hypertension?",
+        "options": [
+            "Post-streptococcal glomerulonephritis requiring fluid restriction and diuretics",
+            "IgA nephropathy requiring corticosteroid therapy",
+            "Membranoproliferative glomerulonephritis requiring immunosuppression",
+            "Henoch-Schönlein purpura nephritis requiring supportive care",
+            "Rapidly progressive glomerulonephritis requiring plasmapheresis"
+        ],
+        "correct": 0,
+        "explanation": "Post-streptococcal glomerulonephritis typically presents with hematuria, edema, and hypertension following a streptococcal infection. Initial management of hypertension includes fluid restriction and diuretics to reduce volume overload."
+    },
+
+    // Q2 - Theory (Correct: D) - Nephrotic Syndrome
+    {
+        "id": 2,
+        "question": "A 4-year-old boy presents with generalized edema, frothy urine, and hypoalbuminemia. His serum cholesterol is elevated, and urine protein excretion is 5 g/24 hours. Which of the following is the most common histological subtype of nephrotic syndrome in this age group, and what is the most appropriate initial treatment?",
+        "options": [
+            "Focal segmental glomerulosclerosis requiring cyclosporine therapy",
+            "Membranous nephropathy requiring corticosteroid therapy",
+            "Membranoproliferative glomerulonephritis requiring immunosuppression",
+            "Minimal change disease requiring corticosteroid therapy",
+            "Congenital nephrotic syndrome requiring renal transplantation"
+        ],
+        "correct": 3,
+        "explanation": "Minimal change disease is the most common cause of nephrotic syndrome in children. It typically responds well to corticosteroid therapy, with most patients achieving remission within 4-6 weeks."
+    },
+
+    // Q3 - Theory (Correct: D) - UTI
+    {
+        "id": 3,
+        "question": "A 3-year-old girl presents with fever, vomiting, and abdominal pain. Urinalysis reveals significant leukocyte esterase and nitrites. Which of the following is the most common causative organism of urinary tract infections in this age group, and what is the most appropriate empirical antibiotic therapy?",
+        "options": [
+            "Klebsiella pneumoniae requiring amoxicillin therapy",
+            "Proteus mirabilis requiring trimethoprim-sulfamethoxazole",
+            "Enterococcus faecalis requiring ampicillin therapy",
+            "Escherichia coli requiring cephalosporin therapy",
+            "Pseudomonas aeruginosa requiring ciprofloxacin therapy"
+        ],
+        "correct": 3,
+        "explanation": "Escherichia coli is the most common causative organism of UTIs in children. Empirical antibiotic therapy typically includes a cephalosporin, as resistance to other antibiotics is increasingly common."
+    },
+
+    // Q4 - Scenario (Correct: A) - Short Stature
+    {
+        "id": 4,
+        "question": "A 10-year-old boy is brought to the clinic because he is significantly shorter than his classmates. His height is below the 3rd percentile, and his growth velocity has been less than 4 cm per year for the past 2 years. His bone age is delayed by 3 years. Which of the following is the most likely diagnosis, and what is the most appropriate diagnostic test to confirm the etiology?",
+        "options": [
+            "Growth hormone deficiency requiring growth hormone stimulation testing",
+            "Constitutional growth delay requiring observation and reassurance",
+            "Hypothyroidism requiring thyroid function testing",
+            "Cushing's syndrome requiring dexamethasone suppression testing",
+            "Turner syndrome requiring karyotype analysis"
+        ],
+        "correct": 0,
+        "explanation": "Growth hormone deficiency presents with short stature, delayed bone age, and slow growth velocity. Growth hormone stimulation testing is the gold standard for diagnosis, confirming GH deficiency."
+    },
+
+    // Q5 - Scenario (Correct: D) - Congenital Hypothyroidism
+    {
+        "id": 5,
+        "question": "A 6-month-old infant is brought to the clinic with poor feeding, constipation, and lethargy. On examination, the infant has a hoarse cry, coarse facial features, and an umbilical hernia. Which of the following is the most likely diagnosis, and what is the most appropriate initial management?",
+        "options": [
+            "Phenylketonuria requiring dietary restriction of phenylalanine",
+            "Down syndrome requiring genetic counseling",
+            "Congenital adrenal hyperplasia requiring steroid replacement",
+            "Congenital hypothyroidism requiring levothyroxine therapy",
+            "Galactosemia requiring lactose-free diet"
+        ],
+        "correct": 3,
+        "explanation": "Congenital hypothyroidism presents with poor feeding, constipation, lethargy, and coarse facial features. Early treatment with levothyroxine is essential to prevent irreversible intellectual disability."
+    },
+
+    // Q6 - Scenario (Correct: A) - Type 1 Diabetes
+    {
+        "id": 6,
+        "question": "A 12-year-old girl presents with a 3-week history of polyuria, polydipsia, and weight loss. Her random blood glucose is 320 mg/dL, and urine ketones are positive. Which of the following is the most likely diagnosis, and what is the most appropriate initial management in the outpatient setting?",
+        "options": [
+            "Type 1 diabetes mellitus requiring insulin therapy and carbohydrate counting education",
+            "Type 2 diabetes mellitus requiring metformin therapy",
+            "Diabetes insipidus requiring desmopressin therapy",
+            "Stress-induced hyperglycemia requiring observation",
+            "Maturity-onset diabetes of the young requiring sulfonylurea therapy"
+        ],
+        "correct": 0,
+        "explanation": "Type 1 diabetes mellitus typically presents with polyuria, polydipsia, weight loss, and ketosis. Initial management includes insulin therapy and comprehensive diabetes education."
+    },
+
+    // Q7 - Theory (Correct: D) - ApGN Complications
+    {
+        "id": 7,
+        "question": "A 7-year-old boy with post-streptococcal glomerulonephritis develops worsening edema and hypertension despite fluid restriction. His serum creatinine has risen from 0.6 to 1.8 mg/dL over 48 hours. Which of the following is the most likely complication, and what is the most appropriate next step in management?",
+        "options": [
+            "Acute tubular necrosis requiring renal biopsy",
+            "Hypertensive encephalopathy requiring intravenous antihypertensives",
+            "Nephrotic syndrome requiring corticosteroid therapy",
+            "Rapidly progressive glomerulonephritis requiring immunosuppression",
+            "Hyperkalemia requiring calcium gluconate therapy"
+        ],
+        "correct": 3,
+        "explanation": "Rapidly progressive glomerulonephritis can complicate post-streptococcal GN, characterized by rapid deterioration of renal function. Immunosuppressive therapy may be required in severe cases."
+    },
+
+    // Q8 - Theory (Correct: A) - Nephrotic Syndrome Management
+    {
+        "id": 8,
+        "question": "A 5-year-old child with minimal change disease is started on corticosteroid therapy. After 6 weeks of treatment, the child remains nephrotic. Which of the following is the most appropriate next step in management, and what is the most important prognostic factor?",
+        "options": [
+            "Renal biopsy to assess for steroid-resistant nephrotic syndrome",
+            "Cyclosporine therapy as an alternative immunosuppressant",
+            "Mycophenolate mofetil for steroid-resistant disease",
+            "Rituximab therapy for refractory nephrotic syndrome",
+            "Low-dose aspirin for thromboprophylaxis"
+        ],
+        "correct": 0,
+        "explanation": "Steroid-resistant nephrotic syndrome requires renal biopsy to identify the underlying histological subtype. The histological subtype is the most important prognostic factor for long-term renal outcome."
+    },
+
+    // Q9 - Scenario (Correct: C) - UTI Complications
+    {
+        "id": 9,
+        "question": "A 2-year-old girl presents with a high-grade fever, vomiting, and lethargy. She is diagnosed with a urinary tract infection. Which of the following is the most important complication to prevent, and what is the most appropriate investigation to assess for this complication?",
+        "options": [
+            "Chronic kidney disease requiring serum creatinine monitoring",
+            "Hypertension requiring blood pressure monitoring",
+            "Renal scarring requiring a DMSA scan",
+            "Recurrent infections requiring antibiotic prophylaxis",
+            "Nephrolithiasis requiring renal ultrasound"
+        ],
+        "correct": 2,
+        "explanation": "Renal scarring is the most important complication of pyelonephritis in children. A DMSA scan is the gold standard for detecting renal scarring and assessing long-term renal damage."
+    },
+
+    // Q10 - Theory (Correct: C) - Short Stature Evaluation
+    {
+        "id": 10,
+        "question": "A 9-year-old boy is evaluated for short stature. His height is below the 5th percentile, but his growth velocity is normal for his age. His bone age is equal to his chronological age. Which of the following is the most likely diagnosis, and what is the most appropriate management?",
+        "options": [
+            "Growth hormone deficiency requiring hormone therapy",
+            "Hypothyroidism requiring levothyroxine therapy",
+            "Familial short stature requiring reassurance and monitoring",
+            "Celiac disease requiring gluten-free diet",
+            "Constitutional growth delay requiring observation"
+        ],
+        "correct": 2,
+        "explanation": "Familial short stature is characterized by short stature with normal growth velocity and bone age. Management consists of reassurance and monitoring of growth velocity."
+    },
+
+    // Q11 - Theory (Correct: E) - Type 1 Diabetes Monitoring
+    {
+        "id": 11,
+        "question": "A 14-year-old girl with type 1 diabetes mellitus presents for routine follow-up. Her HbA1c is 8.5%. Which of the following is the most important screening test to perform at this visit, and what is the most common long-term complication of poor glycemic control?",
+        "options": [
+            "Thyroid function tests for autoimmune thyroiditis",
+            "Lipid profile for dyslipidemia screening",
+            "Urine microalbumin for nephropathy screening",
+            "Eye examination for retinopathy screening",
+            "All of the above are important screening tests"
+        ],
+        "correct": 4,
+        "explanation": "Microvascular complications including retinopathy, nephropathy, and neuropathy are the most common long-term complications of poor glycemic control, necessitating comprehensive screening."
+    },
+
+    // Q12 - Theory (Correct: B) - Congenital Hypothyroidism Screening
+    {
+        "id": 12,
+        "question": "A newborn screening test reveals elevated TSH and low T4. Which of the following is the most appropriate next step in management, and what is the most important long-term consequence of delayed treatment?",
+        "options": [
+            "Repeating the screening test at 2 weeks of age",
+            "Starting levothyroxine therapy immediately",
+            "Performing a thyroid ultrasound for structural abnormalities",
+            "Ordering a thyroid scan for functional assessment",
+            "Consulting a pediatric endocrinologist for management"
+        ],
+        "correct": 1,
+        "explanation": "Congenital hypothyroidism requires immediate initiation of levothyroxine therapy to prevent irreversible intellectual disability. Delayed treatment is associated with poor neurodevelopmental outcomes."
+    },
+
+    // Q13 - Scenario (Correct: E) - ApGN vs Nephrotic
+    {
+        "id": 13,
+        "question": "A 6-year-old boy presents with edema, hematuria, and hypertension. His serum albumin is 2.0 g/dL, and urine protein excretion is 4.5 g/24 hours. Which of the following is the most likely diagnosis, and what is the most important distinguishing feature from post-streptococcal glomerulonephritis?",
+        "options": [
+            "Post-streptococcal glomerulonephritis with nephrotic syndrome",
+            "IgA nephropathy with nephrotic-range proteinuria",
+            "Membranous nephropathy causing nephrotic syndrome",
+            "Minimal change disease with microscopic hematuria",
+            "Nephrotic syndrome with concurrent hematuria due to another cause"
+        ],
+        "correct": 4,
+        "explanation": "Nephrotic syndrome is characterized by heavy proteinuria and hypoalbuminemia, while post-streptococcal GN typically presents with hematuria and hypertension. The presence of nephrotic-range proteinuria with hematuria suggests a mixed picture."
+    },
+
+    // Q14 - Scenario (Correct: C) - UTI in Infants
+    {
+        "id": 14,
+        "question": "A 6-week-old male infant presents with fever, irritability, and poor feeding. He is diagnosed with a urinary tract infection. Which of the following is the most appropriate investigation to assess for anatomical abnormalities, and what is the most common anatomical abnormality in this age group?",
+        "options": [
+            "Renal ultrasound for hydronephrosis",
+            "Voiding cystourethrogram for vesicoureteral reflux",
+            "DMSA scan for renal scarring assessment",
+            "MCUG for posterior urethral valves",
+            "CT scan for renal calculi"
+        ],
+        "correct": 2,
+        "explanation": "Posterior urethral valves are the most common anatomical abnormality causing UTI in male infants. A voiding cystourethrogram or MCUG is the investigation of choice for diagnosis."
+    },
+
+    // Q15 - Theory (Correct: B) - Growth Hormone Therapy
+    {
+        "id": 15,
+        "question": "A 10-year-old boy with confirmed growth hormone deficiency is started on growth hormone therapy. Which of the following is the most important monitoring parameter to assess treatment response, and what is the most common adverse effect of therapy?",
+        "options": [
+            "Bone age advancement requiring annual assessment",
+            "Growth velocity requiring 6-monthly monitoring",
+            "IGF-1 levels requiring quarterly measurement",
+            "Blood pressure requiring regular monitoring",
+            "Thyroid function requiring annual assessment"
+        ],
+        "correct": 1,
+        "explanation": "Growth velocity is the most important parameter to monitor treatment response in growth hormone therapy. Common adverse effects include injection site reactions and increased intracranial pressure."
+    },
+
+    // ==================== FAMILY MEDICINE (MCQs 16-25) ====================
+
+    // Q16 - Theory (Correct: B) - Acute Renal Presentations
+    {
+        "id": 16,
+        "question": "A 45-year-old man presents with acute onset of flank pain, hematuria, and nausea. He has a history of hypertension and diabetes. Which of the following is the most important red flag requiring urgent referral to a nephrologist?",
+        "options": [
+            "Microscopic hematuria with normal renal function",
+            "Rapidly rising serum creatinine with oliguria",
+            "Mild proteinuria with normal blood pressure",
+            "Nephrotic-range proteinuria without edema",
+            "Isolated microscopic hematuria without symptoms"
+        ],
+        "correct": 1,
+        "explanation": "Rapidly rising creatinine with oliguria indicates acute kidney injury and requires urgent nephrology referral. Early intervention can prevent irreversible renal damage."
+    },
+
+    // Q17 - Theory (Correct: B) - Primary Care Renal Management
+    {
+        "id": 17,
+        "question": "A 55-year-old woman with type 2 diabetes presents with microalbuminuria. Her serum creatinine is 1.2 mg/dL, and blood pressure is 140/85 mmHg. Which of the following is the most appropriate first-line pharmacological intervention in primary care to slow the progression of renal disease?",
+        "options": [
+            "Calcium channel blockers for blood pressure control",
+            "ACE inhibitors for proteinuria reduction",
+            "Beta-blockers for cardiovascular protection",
+            "Thiazide diuretics for volume control",
+            "Aldosterone antagonists for potassium management"
+        ],
+        "correct": 1,
+        "explanation": "ACE inhibitors are the first-line therapy for diabetic nephropathy, as they reduce proteinuria and slow disease progression. They are preferred even in the absence of hypertension."
+    },
+
+    // Q18 - Theory (Correct: E) - Menstrual Disorders
+    {
+        "id": 18,
+        "question": "A 32-year-old woman presents with heavy menstrual bleeding lasting 8 days. She has regular cycles but reports passage of large clots. Her hemoglobin is 10 g/dL. Which of the following is the most common cause of heavy menstrual bleeding in this age group, and what is the most appropriate initial management?",
+        "options": [
+            "Endometrial polyps requiring hysteroscopic resection",
+            "Uterine fibroids requiring myomectomy",
+            "Endometriosis requiring surgical management",
+            "Adenomyosis requiring hysterectomy",
+            "Dysfunctional uterine bleeding requiring hormonal therapy"
+        ],
+        "correct": 4,
+        "explanation": "Dysfunctional uterine bleeding is the most common cause of heavy menstrual bleeding in reproductive-age women. Hormonal therapy, such as combined oral contraceptives, is the first-line treatment."
+    },
+
+    // Q19 - Scenario (Correct: C) - Menopause
+    {
+        "id": 19,
+        "question": "A 52-year-old woman presents with hot flashes, night sweats, and vaginal dryness. She has had irregular menstrual cycles for the past year and has not had a period for 6 months. Which of the following is the most appropriate management for her symptoms, and what is the most important contraindication to hormone replacement therapy?",
+        "options": [
+            "SSRI therapy for symptom management",
+            "Vaginal estrogen for localized symptoms",
+            "Hormone replacement therapy for vasomotor symptoms",
+            "Gabapentin for hot flash reduction",
+            "Herbal supplements for symptom control"
+        ],
+        "correct": 2,
+        "explanation": "Hormone replacement therapy is the most effective treatment for vasomotor symptoms of menopause. A history of breast cancer or thromboembolic disease is the most important contraindication to its use."
+    },
+
+    // Q20 - Scenario (Correct: E) - Contraception
+    {
+        "id": 20,
+        "question": "A 28-year-old woman requests contraception. She smokes 10 cigarettes per day and has a history of migraine with aura. Which of the following contraceptive methods is most appropriate for this patient, and what is the most important contraindication to combined oral contraceptives in her case?",
+        "options": [
+            "Combined oral contraceptives due to her age",
+            "Progestin-only pill due to smoking",
+            "Intrauterine device for long-term contraception",
+            "Transdermal patch for ease of use",
+            "Progestin-only contraception due to migraine with aura"
+        ],
+        "correct": 4,
+        "explanation": "Migraine with aura is an absolute contraindication to combined oral contraceptives due to increased risk of stroke. Progestin-only methods are safe alternatives in this patient."
+    },
+
+    // Q21 - Theory (Correct: B) - Vaginal Discharge
+    {
+        "id": 21,
+        "question": "A 25-year-old woman presents with a 2-week history of vaginal discharge with a fishy odor. On examination, there is a thin, grayish-white discharge with a pH of 5.0. Which of the following is the most likely diagnosis, and what is the most appropriate initial treatment?",
+        "options": [
+            "Trichomoniasis requiring metronidazole therapy",
+            "Bacterial vaginosis requiring metronidazole therapy",
+            "Candidiasis requiring fluconazole therapy",
+            "Chlamydia infection requiring azithromycin therapy",
+            "Gonorrhea requiring ceftriaxone therapy"
+        ],
+        "correct": 1,
+        "explanation": "Bacterial vaginosis typically presents with a fishy odor and thin, grayish-white discharge. Metronidazole is the first-line treatment for BV."
+    },
+
+    // Q22 - Theory (Correct: D) - STDs Screening
+    {
+        "id": 22,
+        "question": "A 22-year-old sexually active woman presents for routine screening. She is asymptomatic. Which of the following is the most appropriate screening test for chlamydia and gonorrhea, and what is the most common complication of untreated chlamydia in women?",
+        "options": [
+            "Cervical culture requiring endocervical swab",
+            "Urine PCR requiring first-void urine sample",
+            "Serological testing for antibody detection",
+            "NAAT testing for high sensitivity and specificity",
+            "Gram stain for rapid diagnosis"
+        ],
+        "correct": 3,
+        "explanation": "NAAT is the most sensitive and specific test for chlamydia and gonorrhea screening. Pelvic inflammatory disease is the most common complication of untreated chlamydia in women."
+    },
+
+    // Q23 - Scenario (Correct: A) - Acute Renal Red Flag
+    {
+        "id": 23,
+        "question": "A 60-year-old man with hypertension and diabetes presents with acute onset of decreased urine output, nausea, and confusion. His serum creatinine is 3.5 mg/dL, and potassium is 6.5 mEq/L. Which of the following is the most appropriate immediate management in the primary care setting, and what is the most important red flag requiring emergency referral?",
+        "options": [
+            "Emergency referral for hemodialysis due to severe hyperkalemia",
+            "Fluid challenge to assess for prerenal azotemia",
+            "Calcium gluconate for cardiac protection",
+            "Insulin and glucose therapy for potassium management",
+            "Diuretic therapy for volume overload"
+        ],
+        "correct": 0,
+        "explanation": "Hyperkalemia with ECG changes is a medical emergency requiring urgent hemodialysis. This red flag necessitates immediate emergency department referral for life-threatening hyperkalemia."
+    },
+
+    // Q24 - Theory (Correct: E) - Contraception Counseling
+    {
+        "id": 24,
+        "question": "A 35-year-old woman with a history of deep vein thrombosis is seeking contraception. Which of the following contraceptive methods is most appropriate for her, and what is the most important factor to consider in her case?",
+        "options": [
+            "Combined oral contraceptives due to effectiveness",
+            "Transdermal patch for convenience",
+            "Vaginal ring for localized delivery",
+            "Depot medroxyprogesterone for long-term use",
+            "Progestin-only contraception due to thrombosis history"
+        ],
+        "correct": 4,
+        "explanation": "Progestin-only contraception is safe in women with a history of venous thromboembolism, as it does not increase thrombotic risk unlike combined hormonal contraceptives."
+    },
+
+    // Q25 - Scenario (Correct: C) - Menstrual Disorders
+    {
+        "id": 25,
+        "question": "A 48-year-old woman presents with heavy menstrual bleeding and pelvic pressure. She has a history of fibroids. On examination, her uterus is enlarged and irregular. Which of the following is the most appropriate management option for symptom control while preserving fertility, and what is the most important consideration before proceeding?",
+        "options": [
+            "Uterine artery embolization for fibroid shrinkage",
+            "GnRH agonist therapy for temporary symptom relief",
+            "Myomectomy to remove fibroids and preserve uterus",
+            "Hysterectomy for definitive management",
+            "Levonorgestrel IUS for bleeding control"
+        ],
+        "correct": 2,
+        "explanation": "Myomectomy is the preferred surgical option for symptomatic fibroids in women who desire fertility preservation. Fertility status and desire for future pregnancy are the most important considerations before proceeding."
+    }
+,
+
+    // ==================== PEDIATRICS (MCQs 1-15) ====================
+
+    // Q1 - Scenario (Correct: A) - ApGN
+    {
+        "id": 1,
+        "question": "A 7-year-old boy presents with tea-colored urine, periorbital edema, and oliguria 10 days after a sore throat. His blood pressure is 150/95 mmHg. Laboratory findings reveal elevated ASO titer and decreased C3 complement levels. Which of the following is the most appropriate initial dietary modification for this patient?",
+        "options": [
+            "Fluid and sodium restriction to manage hypertension and edema",
+            "High-protein diet to compensate for urinary protein loss",
+            "Potassium-rich foods to prevent hypokalemia",
+            "High-calcium diet to prevent bone demineralization",
+            "Liberal fluid intake to maintain urine output"
+        ],
+        "correct": 0,
+        "explanation": "Post-streptococcal glomerulonephritis requires fluid and sodium restriction to manage hypertension and edema. This helps reduce intravascular volume overload and control blood pressure."
+    },
+
+    // Q2 - Scenario (Correct: D) - Nephrotic Syndrome
+    {
+        "id": 2,
+        "question": "A 3-year-old boy presents with generalized pitting edema, ascites, and frothy urine. His serum albumin is 1.8 g/dL, and cholesterol is 350 mg/dL. Urine protein excretion is 4.8 g/24 hours. Which of the following is the most appropriate first-line therapy for this condition?",
+        "options": [
+            "Cyclosporine therapy for immunosuppression",
+            "ACE inhibitors for proteinuria reduction",
+            "Low-sodium diet and diuretic therapy",
+            "Oral prednisolone therapy for induction of remission",
+            "IV albumin infusion for edema management"
+        ],
+        "correct": 3,
+        "explanation": "Minimal change disease, the most common cause of nephrotic syndrome in children, responds well to corticosteroid therapy. Oral prednisolone is the first-line treatment for induction of remission."
+    },
+
+    // Q3 - Theory (Correct: D) - UTI
+    {
+        "id": 3,
+        "question": "A 4-year-old girl with a history of recurrent UTIs is being evaluated. A voiding cystourethrogram reveals bilateral vesicoureteral reflux grade III. Which of the following is the most appropriate long-term management strategy for this patient?",
+        "options": [
+            "Surgical ureteral reimplantation as first-line therapy",
+            "Intermittent catheterization to prevent infections",
+            "Anticholinergic therapy to reduce bladder pressure",
+            "Continuous antibiotic prophylaxis to prevent pyelonephritis",
+            "Observation without intervention for spontaneous resolution"
+        ],
+        "correct": 3,
+        "explanation": "Continuous antibiotic prophylaxis is recommended for children with grade III-V vesicoureteral reflux to prevent recurrent UTIs and renal scarring. This reduces the risk of pyelonephritis."
+    },
+
+    // Q4 - Scenario (Correct: A) - Short Stature
+    {
+        "id": 4,
+        "question": "A 9-year-old girl is evaluated for short stature. Her height is below the 3rd percentile, and her growth velocity has been 3.5 cm/year for the past 2 years. Bone age is delayed by 4 years. Which of the following is the most appropriate diagnostic test to confirm the suspected diagnosis?",
+        "options": [
+            "Growth hormone stimulation test with insulin or arginine",
+            "IGF-1 and IGFBP-3 levels for screening",
+            "MRI of the pituitary gland for structural evaluation",
+            "Karyotype analysis for Turner syndrome",
+            "Thyroid function tests for hypothyroidism"
+        ],
+        "correct": 0,
+        "explanation": "Growth hormone stimulation testing is the gold standard for diagnosing growth hormone deficiency. A peak GH level below 10 ng/mL confirms the diagnosis."
+    },
+
+    // Q5 - Scenario (Correct: D) - Congenital Hypothyroidism
+    {
+        "id": 5,
+        "question": "A newborn screening test reveals TSH of 45 mIU/L and T4 of 3.5 mcg/dL. The infant is asymptomatic. Which of the following is the most appropriate immediate management for this infant?",
+        "options": [
+            "Repeat newborn screening at 2 weeks of age",
+            "Thyroid ultrasound to confirm diagnosis",
+            "Radioactive iodine uptake scan for functional assessment",
+            "Start levothyroxine therapy at 10-15 mcg/kg/day",
+            "Refer to pediatric endocrinologist for evaluation"
+        ],
+        "correct": 3,
+        "explanation": "Levothyroxine therapy should be initiated immediately after confirmatory testing, at a dose of 10-15 mcg/kg/day. Early treatment is critical to prevent irreversible intellectual disability."
+    },
+
+    // Q6 - Scenario (Correct: A) - Type 1 Diabetes
+    {
+        "id": 6,
+        "question": "A 13-year-old boy presents with a 2-week history of polyuria, polydipsia, and 5 kg weight loss. His blood glucose is 380 mg/dL, and urine ketones are 3+. Which of the following is the most appropriate initial management strategy in the acute setting?",
+        "options": [
+            "IV fluids and insulin therapy in the emergency department",
+            "Oral hypoglycemic agents for type 2 diabetes",
+            "Subcutaneous insulin at home with close monitoring",
+            "Carbohydrate restriction and exercise therapy",
+            "Metformin therapy for weight management"
+        ],
+        "correct": 0,
+        "explanation": "Diabetic ketoacidosis requires IV fluids and insulin therapy in a hospital setting. This prevents cerebral edema and other complications while normalizing blood glucose."
+    },
+
+    // Q7 - Theory (Correct: D) - ApGN
+    {
+        "id": 7,
+        "question": "A 6-year-old boy with post-streptococcal glomerulonephritis develops persistent hypertension and proteinuria 6 weeks after presentation. Which of the following is the most appropriate next step in management?",
+        "options": [
+            "Continue supportive care for 3-6 months",
+            "Referral to pediatric nephrologist for evaluation",
+            "Start ACE inhibitor therapy for proteinuria",
+            "Perform renal biopsy to assess for underlying pathology",
+            "Increase fluid intake to improve renal function"
+        ],
+        "correct": 3,
+        "explanation": "Persistent abnormalities beyond 6 weeks suggest underlying pathology such as membranoproliferative GN or IgA nephropathy. Renal biopsy is necessary for definitive diagnosis."
+    },
+
+    // Q8 - Theory (Correct: A) - Nephrotic Syndrome
+    {
+        "id": 8,
+        "question": "A 4-year-old child with steroid-sensitive nephrotic syndrome develops a relapse. He has been off steroids for 3 months. Which of the following is the most appropriate management for this relapse?",
+        "options": [
+            "Repeat course of prednisolone at 2 mg/kg/day",
+            "Cyclosporine therapy as steroid-sparing agent",
+            "Levamisole therapy for immune modulation",
+            "Rituximab therapy for B-cell depletion",
+            "Mycophenolate mofetil for steroid resistance"
+        ],
+        "correct": 0,
+        "explanation": "Relapses in steroid-sensitive nephrotic syndrome are treated with a repeat course of prednisolone at 2 mg/kg/day until remission is achieved, followed by tapering."
+    },
+
+    // Q9 - Scenario (Correct: C) - UTI
+    {
+        "id": 9,
+        "question": "A 6-month-old female infant presents with fever, irritability, and poor feeding. Urinalysis reveals positive nitrites and leukocyte esterase. Which of the following is the most appropriate imaging study to evaluate for renal scarring?",
+        "options": [
+            "Renal ultrasound for anatomical assessment",
+            "Voiding cystourethrogram for reflux detection",
+            "DMSA scan for renal cortical scarring",
+            "MRI of the abdomen for structural abnormalities",
+            "CT scan for calculi evaluation"
+        ],
+        "correct": 2,
+        "explanation": "DMSA scan is the gold standard for detecting renal scarring following pyelonephritis. It identifies functional renal tissue and cortical defects."
+    },
+
+    // Q10 - Theory (Correct: C) - Short Stature
+    {
+        "id": 10,
+        "question": "A 7-year-old boy with growth hormone deficiency is started on GH therapy. Which of the following is the most important parameter to monitor during the first year of treatment?",
+        "options": [
+            "Bone age advancement every 6 months",
+            "IGF-1 levels every 3 months",
+            "Growth velocity every 3-6 months",
+            "Blood pressure at each visit",
+            "Thyroid function tests annually"
+        ],
+        "correct": 2,
+        "explanation": "Growth velocity is the most important indicator of treatment response in growth hormone therapy. An increase of 2-3 cm/year confirms adequate response to treatment."
+    },
+
+    // Q11 - Theory (Correct: E) - Congenital Hypothyroidism
+    {
+        "id": 11,
+        "question": "A 3-month-old infant with congenital hypothyroidism is on levothyroxine therapy. Which of the following is the most important reason for frequent monitoring during the first year of life?",
+        "options": [
+            "To adjust dose based on weight gain",
+            "To prevent overtreatment and undertreatment",
+            "To ensure normal neurodevelopmental outcome",
+            "To monitor for adverse drug reactions",
+            "All of the above are important considerations"
+        ],
+        "correct": 4,
+        "explanation": "All of the above are important reasons for frequent monitoring. Proper dosing ensures normal neurodevelopment and prevents complications of both undertreatment and overtreatment."
+    },
+
+    // Q12 - Theory (Correct: B) - Type 1 Diabetes
+    {
+        "id": 12,
+        "question": "A 16-year-old girl with type 1 diabetes presents with a HbA1c of 9.5%. Which of the following is the most appropriate screening test to perform at this visit?",
+        "options": [
+            "Complete blood count for anemia evaluation",
+            "Urine microalbumin for nephropathy screening",
+            "Liver function tests for fatty liver disease",
+            "Electrolyte panel for metabolic derangements",
+            "Vitamin D level for bone health assessment"
+        ],
+        "correct": 1,
+        "explanation": "Urine microalbumin screening is essential for early detection of diabetic nephropathy. Persistent microalbuminuria indicates early renal involvement and requires intervention."
+    },
+
+    // Q13 - Scenario (Correct: E) - ApGN
+    {
+        "id": 13,
+        "question": "A 5-year-old boy with post-streptococcal glomerulonephritis presents with gross hematuria, edema, and hypertension. His urine output has decreased to 200 mL/day. Which of the following is the most appropriate fluid management strategy?",
+        "options": [
+            "Liberal fluid intake to maintain urine output",
+            "IV fluid resuscitation for dehydration",
+            "Diuretic therapy to reduce fluid overload",
+            "Fluid restriction to 400 mL/m²/day",
+            "Fluid restriction with careful electrolyte monitoring"
+        ],
+        "correct": 4,
+        "explanation": "Fluid restriction with careful electrolyte monitoring is essential in oliguric acute glomerulonephritis to prevent fluid overload, hypertension, and electrolyte disturbances."
+    },
+
+    // Q14 - Scenario (Correct: C) - UTI
+    {
+        "id": 14,
+        "question": "A 2-year-old girl with a history of febrile UTI is being evaluated. Renal ultrasound reveals mild hydronephrosis. Which of the following is the most appropriate next step in evaluation?",
+        "options": [
+            "Repeat renal ultrasound in 3 months",
+            "Antibiotic prophylaxis for 6 months",
+            "Voiding cystourethrogram for reflux assessment",
+            "DMSA scan for renal scarring",
+            "Urodynamic studies for bladder function"
+        ],
+        "correct": 2,
+        "explanation": "Voiding cystourethrogram is indicated to assess for vesicoureteral reflux in children with hydronephrosis following a febrile UTI. Reflux is a risk factor for recurrent pyelonephritis."
+    },
+
+    // Q15 - Theory (Correct: B) - Nephrotic Syndrome
+    {
+        "id": 15,
+        "question": "A 5-year-old child with nephrotic syndrome develops ascites and respiratory distress. Which of the following is the most appropriate management for this complication?",
+        "options": [
+            "IV albumin infusion for fluid mobilization",
+            "Diuretic therapy with careful monitoring",
+            "Paracentesis for ascitic fluid removal",
+            "Oxygen therapy and respiratory support",
+            "Fluid restriction and salt restriction"
+        ],
+        "correct": 1,
+        "explanation": "Diuretic therapy with careful monitoring is the mainstay of management for symptomatic edema in nephrotic syndrome. Monitoring for electrolyte imbalances and dehydration is essential."
+    },
+
+    // ==================== FAMILY MEDICINE (MCQs 16-25) ====================
+
+    // Q16 - Theory (Correct: B) - Acute Renal Presentations
+    {
+        "id": 16,
+        "question": "A 50-year-old man with hypertension presents with acute flank pain, fever, and dysuria. Urinalysis reveals WBC casts and leukocyte esterase. Which of the following is the most appropriate initial antibiotic choice for this patient?",
+        "options": [
+            "Ciprofloxacin for gram-negative coverage",
+            "Cephalosporin for acute pyelonephritis",
+            "Nitrofurantoin for lower UTI treatment",
+            "Trimethoprim-sulfamethoxazole for broad coverage",
+            "Amoxicillin for enterococcal coverage"
+        ],
+        "correct": 1,
+        "explanation": "Cephalosporins are appropriate for acute pyelonephritis, providing coverage against common uropathogens including E. coli. Initial treatment should be based on local resistance patterns."
+    },
+
+    // Q17 - Theory (Correct: B) - Renal Red Flags
+    {
+        "id": 17,
+        "question": "A 55-year-old woman with diabetes presents with a serum creatinine of 2.0 mg/dL, which has risen from 1.2 mg/dL over 3 months. Which of the following is the most important red flag requiring urgent referral?",
+        "options": [
+            "Serum creatinine rise of 0.5 mg/dL over 3 months",
+            "Rapidly rising creatinine with oliguria",
+            "Proteinuria of 1.5 g/24 hours",
+            "Microscopic hematuria with normal function",
+            "Blood pressure of 140/85 mmHg"
+        ],
+        "correct": 1,
+        "explanation": "Rapidly rising creatinine with oliguria indicates acute kidney injury requiring urgent referral. This pattern suggests prerenal azotemia or acute tubular necrosis."
+    },
+
+    // Q18 - Theory (Correct: E) - Menstrual Disorders
+    {
+        "id": 18,
+        "question": "A 30-year-old woman presents with heavy menstrual bleeding causing iron deficiency anemia. She has completed her family. Which of the following is the most appropriate surgical option for definitive management?",
+        "options": [
+            "Myomectomy for fibroid removal",
+            "Endometrial ablation for bleeding control",
+            "Uterine artery embolization",
+            "Levonorgestrel IUS for symptom control",
+            "Hysterectomy for definitive management"
+        ],
+        "correct": 4,
+        "explanation": "Hysterectomy is the definitive surgical option for heavy menstrual bleeding when fertility is no longer desired. It provides complete symptom resolution but is irreversible."
+    },
+
+    // Q19 - Scenario (Correct: C) - Menopause
+    {
+        "id": 19,
+        "question": "A 53-year-old woman presents with severe hot flashes, night sweats, and mood changes. She has a history of osteoporosis. Which of the following is the most appropriate hormone replacement therapy for this patient?",
+        "options": [
+            "Transdermal estrogen alone for vasomotor symptoms",
+            "Oral estrogen with testosterone for mood changes",
+            "Estrogen-progestin therapy for symptom control",
+            "Tibolone for vasomotor and sexual symptoms",
+            "Bazedoxifene with estrogen for combination therapy"
+        ],
+        "correct": 2,
+        "explanation": "Estrogen-progestin therapy is the most effective treatment for severe vasomotor symptoms. Progestin is added to prevent endometrial hyperplasia in women with an intact uterus."
+    },
+
+    // Q20 - Scenario (Correct: E) - Contraception
+    {
+        "id": 20,
+        "question": "A 25-year-old woman requests emergency contraception after unprotected intercourse 48 hours ago. She has a history of migraine with aura. Which of the following is the most appropriate emergency contraceptive option?",
+        "options": [
+            "Combined oral contraceptive pills for emergency use",
+            "Transdermal patch for immediate administration",
+            "Vaginal ring for continuous hormone delivery",
+            "Ulipristal acetate for emergency contraception",
+            "Levonorgestrel-only emergency contraception"
+        ],
+        "correct": 4,
+        "explanation": "Levonorgestrel-only emergency contraception is safe in women with migraine with aura. It is effective up to 72 hours after intercourse and has no estrogen-related risks."
+    },
+
+    // Q21 - Theory (Correct: B) - Vaginal Discharge
+    {
+        "id": 21,
+        "question": "A 32-year-old woman presents with vaginal discharge, itching, and dyspareunia. On examination, there is a thick, curd-like discharge with erythema. Which of the following is the most appropriate treatment for this condition?",
+        "options": [
+            "Metronidazole 500 mg twice daily for 7 days",
+            "Fluconazole 150 mg as a single oral dose",
+            "Clindamycin cream for 7 days",
+            "Azithromycin 1 g as a single oral dose",
+            "Ceftriaxone 250 mg intramuscular injection"
+        ],
+        "correct": 1,
+        "explanation": "Fluconazole 150 mg as a single oral dose is the standard treatment for uncomplicated vulvovaginal candidiasis. It provides rapid symptom relief and is convenient for patients."
+    },
+
+    // Q22 - Theory (Correct: D) - STDs
+    {
+        "id": 22,
+        "question": "A 24-year-old woman presents with cervical discharge and dysuria. NAAT testing confirms Chlamydia trachomatis infection. Which of the following is the most appropriate treatment regimen?",
+        "options": [
+            "Doxycycline 100 mg twice daily for 7 days",
+            "Azithromycin 1 g as a single oral dose",
+            "Erythromycin 500 mg four times daily for 7 days",
+            "Ofloxacin 300 mg twice daily for 7 days",
+            "All of the above are appropriate treatment options"
+        ],
+        "correct": 3,
+        "explanation": "Ofloxacin 300 mg twice daily for 7 days is an appropriate alternative treatment for chlamydia. Doxycycline and azithromycin are also acceptable options."
+    },
+
+    // Q23 - Scenario (Correct: A) - Acute Renal
+    {
+        "id": 23,
+        "question": "A 65-year-old man with diabetes and hypertension presents with acute oliguria and confusion. His creatinine is 4.5 mg/dL, potassium is 6.8 mEq/L, and bicarbonate is 15 mEq/L. Which of the following is the most important immediate management step in the primary care setting?",
+        "options": [
+            "Emergency referral for hemodialysis due to uremia",
+            "IV fluid resuscitation for renal perfusion",
+            "Calcium gluconate for cardiac protection",
+            "Insulin and glucose for potassium management",
+            "Diuretic therapy for volume overload"
+        ],
+        "correct": 0,
+        "explanation": "Severe uremia with hyperkalemia and metabolic acidosis requires emergency referral for hemodialysis. This is a life-threatening presentation requiring immediate intervention."
+    },
+
+    // Q24 - Theory (Correct: E) - Menopause
+    {
+        "id": 24,
+        "question": "A 51-year-old woman with a history of breast cancer presents with severe hot flashes. Which of the following is the most appropriate non-hormonal option for managing her symptoms?",
+        "options": [
+            "Combined oral contraceptive pills",
+            "Tibolone for symptom control",
+            "Estrogen therapy for vasomotor symptoms",
+            "Estrogen-progestin therapy for symptom control",
+            "SSRI therapy for vasomotor symptom reduction"
+        ],
+        "correct": 4,
+        "explanation": "SSRI therapy is a non-hormonal option for managing vasomotor symptoms in women with a history of breast cancer. SSRIs reduce hot flashes without estrogen-related risks."
+    },
+
+    // Q25 - Scenario (Correct: C) - Contraception
+    {
+        "id": 25,
+        "question": "A 28-year-old woman requests long-acting contraception. She has a history of pelvic inflammatory disease and does not desire future fertility. Which of the following is the most appropriate contraceptive method for this patient?",
+        "options": [
+            "Combined oral contraceptive pills",
+            "Progestin-only pill due to history",
+            "Copper intrauterine device for long-term use",
+            "Depot medroxyprogesterone for continuous contraception",
+            "Transdermal patch for consistent delivery"
+        ],
+        "correct": 2,
+        "explanation": "Copper IUD provides long-term contraception without hormonal side effects. It is safe for women who do not desire future fertility, regardless of PID history."
+    }
+,
+
+    // ==================== PEDIATRICS (MCQs 1-15) ====================
+
+    // Q1 - Scenario (Correct: A) - ApGN
+    {
+        "id": 1,
+        "question": "A 9-year-old boy presents with macroscopic hematuria, periorbital edema, and oliguria. He had a sore throat 2 weeks ago. His blood pressure is 160/95 mmHg. Laboratory findings reveal elevated ASO titer and decreased C3. Which of the following is the most appropriate dietary modification for this patient?",
+        "options": [
+            "Strict fluid and sodium restriction to control hypertension",
+            "High-protein diet to replace urinary protein losses",
+            "Potassium-rich diet to prevent hypokalemia",
+            "Calcium supplementation to prevent osteoporosis",
+            "Liberal fluid intake to maintain urine output"
+        ],
+        "correct": 0,
+        "explanation": "Fluid and sodium restriction are essential in acute post-streptococcal glomerulonephritis to manage hypertension and edema. This helps reduce intravascular volume and blood pressure."
+    },
+
+    // Q2 - Scenario (Correct: D) - Nephrotic Syndrome
+    {
+        "id": 2,
+        "question": "A 4-year-old girl presents with generalized edema, ascites, and frothy urine. Her serum albumin is 1.5 g/dL, and urine protein is 5.2 g/24 hours. Which of the following is the most appropriate initial pharmacological treatment?",
+        "options": [
+            "Cyclosporine for steroid-resistant disease",
+            "ACE inhibitors for proteinuria reduction",
+            "Furosemide for symptomatic edema relief",
+            "Prednisolone at 60 mg/m²/day for induction",
+            "IV albumin for acute volume expansion"
+        ],
+        "correct": 3,
+        "explanation": "Prednisolone at 60 mg/m²/day is the standard initial treatment for childhood nephrotic syndrome. Most children with minimal change disease achieve remission within 4-6 weeks."
+    },
+
+    // Q3 - Theory (Correct: D) - UTI
+    {
+        "id": 3,
+        "question": "A 3-year-old boy presents with fever, vomiting, and abdominal pain. Urinalysis shows leukocyte esterase and nitrites. Which of the following is the most important risk factor for urinary tract infection in this age group?",
+        "options": [
+            "Circumcision status and hygiene practices",
+            "Constipation and voiding dysfunction",
+            "Diabetes mellitus and immunosuppression",
+            "Vesicoureteral reflux and anatomical abnormalities",
+            "Urinary catheterization and instrumentation"
+        ],
+        "correct": 3,
+        "explanation": "Vesicoureteral reflux and anatomical abnormalities are the most important risk factors for UTIs in young children. These conditions predispose to ascending infection and renal scarring."
+    },
+
+    // Q4 - Scenario (Correct: A) - Short Stature
+    {
+        "id": 4,
+        "question": "A 10-year-old boy is evaluated for short stature. His height is below the 5th percentile, and growth velocity is 3 cm/year. Bone age is delayed by 3 years. Which of the following is the most appropriate diagnostic test?",
+        "options": [
+            "Growth hormone stimulation test with insulin",
+            "IGF-1 and IGFBP-3 levels for screening",
+            "MRI pituitary for structural assessment",
+            "Karyotype for Turner syndrome evaluation",
+            "Thyroid function tests for hypothyroidism"
+        ],
+        "correct": 0,
+        "explanation": "Growth hormone stimulation testing is the gold standard for diagnosing growth hormone deficiency. A peak GH < 10 ng/mL confirms the diagnosis."
+    },
+
+    // Q5 - Scenario (Correct: D) - Congenital Hypothyroidism
+    {
+        "id": 5,
+        "question": "A newborn screening result shows TSH of 50 mIU/L and T4 of 3.0 mcg/dL. The infant is clinically well. Which of the following is the most appropriate immediate management?",
+        "options": [
+            "Repeat newborn screen in 2 weeks",
+            "Thyroid ultrasound for gland localization",
+            "Radioactive iodine scan for functional assessment",
+            "Start levothyroxine at 10-15 mcg/kg/day",
+            "Referral to pediatric endocrinologist"
+        ],
+        "correct": 3,
+        "explanation": "Levothyroxine therapy should be initiated immediately at 10-15 mcg/kg/day after confirmatory testing. Early treatment prevents irreversible neurodevelopmental impairment."
+    },
+
+    // Q6 - Scenario (Correct: A) - Type 1 Diabetes
+    {
+        "id": 6,
+        "question": "A 12-year-old girl presents with polyuria, polydipsia, and weight loss. Random glucose is 360 mg/dL, and urine ketones are positive. Which of the following is the most appropriate initial management?",
+        "options": [
+            "IV fluids and insulin in emergency department",
+            "Subcutaneous insulin at home with monitoring",
+            "Oral hypoglycemic agents for glycemic control",
+            "Dietary modification and exercise therapy",
+            "Metformin therapy for insulin resistance"
+        ],
+        "correct": 0,
+        "explanation": "Diabetic ketoacidosis requires IV fluids and insulin therapy in a hospital setting. This prevents complications and normalizes blood glucose safely."
+    },
+
+    // Q7 - Theory (Correct: D) - ApGN
+    {
+        "id": 7,
+        "question": "A 5-year-old boy with post-streptococcal glomerulonephritis has persistent hypertension and proteinuria at 8 weeks. Which of the following is the most appropriate next step?",
+        "options": [
+            "Continue supportive care and monitor",
+            "Start ACE inhibitor therapy for proteinuria",
+            "Refer to pediatric nephrology for evaluation",
+            "Perform renal biopsy for histological assessment",
+            "Increase diuretic therapy for blood pressure"
+        ],
+        "correct": 3,
+        "explanation": "Persistent abnormalities beyond 6 weeks require renal biopsy to rule out membranoproliferative GN or IgA nephropathy. This guides further management decisions."
+    },
+
+    // Q8 - Theory (Correct: A) - Nephrotic Syndrome
+    {
+        "id": 8,
+        "question": "A child with steroid-sensitive nephrotic syndrome relapses after 4 months. Which of the following is the most appropriate management for this relapse?",
+        "options": [
+            "Repeat course of prednisolone at 2 mg/kg/day",
+            "Cyclophosphamide for steroid-sparing effect",
+            "Rituximab for B-cell depletion therapy",
+            "Mycophenolate mofetil for immune modulation",
+            "Cyclosporine for calcineurin inhibition"
+        ],
+        "correct": 0,
+        "explanation": "Relapses in steroid-sensitive nephrotic syndrome are treated with a repeat course of prednisolone until remission is achieved, followed by gradual tapering."
+    },
+
+    // Q9 - Scenario (Correct: C) - UTI
+    {
+        "id": 9,
+        "question": "A 4-month-old female infant presents with fever, irritability, and poor feeding. Urine culture grows E. coli. Which of the following is the most appropriate imaging to assess for renal scarring?",
+        "options": [
+            "Renal ultrasound for structural assessment",
+            "VCUG for vesicoureteral reflux detection",
+            "DMSA scan for cortical scarring evaluation",
+            "MRI abdomen for anatomical evaluation",
+            "CT scan for urinary calculi detection"
+        ],
+        "correct": 2,
+        "explanation": "DMSA scan is the gold standard for detecting renal scarring following pyelonephritis. It identifies functional renal tissue loss and cortical defects."
+    },
+
+    // Q10 - Theory (Correct: C) - Short Stature
+    {
+        "id": 10,
+        "question": "A 6-year-old boy on growth hormone therapy for GH deficiency is being monitored. Which of the following is the most important parameter to assess treatment response?",
+        "options": [
+            "Bone age advancement annually",
+            "IGF-1 levels quarterly",
+            "Growth velocity every 3-6 months",
+            "Blood pressure monitoring",
+            "Thyroid function tests annually"
+        ],
+        "correct": 2,
+        "explanation": "Growth velocity is the most important indicator of treatment response. An increase of 2-3 cm/year during the first year confirms adequate response to therapy."
+    },
+
+    // Q11 - Theory (Correct: E) - Congenital Hypothyroidism
+    {
+        "id": 11,
+        "question": "A 2-month-old infant with congenital hypothyroidism is on levothyroxine. Why is frequent monitoring essential during the first year?",
+        "options": [
+            "To adjust dose based on weight gain",
+            "To prevent overtreatment complications",
+            "To ensure normal neurodevelopment",
+            "To monitor for adverse effects",
+            "All of the above are important reasons"
+        ],
+        "correct": 4,
+        "explanation": "All of the above are important considerations. Proper dosing ensures normal neurodevelopment and prevents complications of both undertreatment and overtreatment."
+    },
+
+    // Q12 - Theory (Correct: B) - Type 1 Diabetes
+    {
+        "id": 12,
+        "question": "A 14-year-old girl with type 1 diabetes has HbA1c of 8.8%. Which screening test is most appropriate at this visit?",
+        "options": [
+            "Complete blood count for anemia",
+            "Urine microalbumin for nephropathy",
+            "Liver function tests for fatty liver",
+            "Electrolyte panel for metabolic assessment",
+            "Lipid profile for cardiovascular risk"
+        ],
+        "correct": 1,
+        "explanation": "Urine microalbumin screening is essential for early detection of diabetic nephropathy. Persistent microalbuminuria indicates early renal involvement."
+    },
+
+    // Q13 - Scenario (Correct: E) - ApGN
+    {
+        "id": 13,
+        "question": "A 7-year-old boy with post-streptococcal glomerulonephritis has oliguria of 250 mL/day and hypertension. Which of the following is the most appropriate fluid management strategy?",
+        "options": [
+            "Liberal fluid intake to maintain urine output",
+            "IV fluid resuscitation to improve renal perfusion",
+            "Diuretic therapy to reduce fluid overload",
+            "Fluid restriction to 500 mL/m²/day",
+            "Fluid restriction with electrolyte monitoring"
+        ],
+        "correct": 4,
+        "explanation": "Fluid restriction with careful electrolyte monitoring is essential in oliguric acute glomerulonephritis to prevent fluid overload and electrolyte disturbances."
+    },
+
+    // Q14 - Scenario (Correct: C) - UTI
+    {
+        "id": 14,
+        "question": "A 2-year-old girl with a history of febrile UTI has hydronephrosis on renal ultrasound. Which is the most appropriate next step?",
+        "options": [
+            "Repeat ultrasound in 3 months",
+            "Start antibiotic prophylaxis",
+            "Perform voiding cystourethrogram",
+            "DMSA scan for scarring assessment",
+            "Urodynamic studies for bladder function"
+        ],
+        "correct": 2,
+        "explanation": "VCUG is indicated to assess for vesicoureteral reflux in children with hydronephrosis following febrile UTI. Reflux increases the risk of recurrent pyelonephritis."
+    },
+
+    // Q15 - Theory (Correct: B) - Nephrotic Syndrome
+    {
+        "id": 15,
+        "question": "A child with nephrotic syndrome develops severe ascites and respiratory distress. What is the most appropriate management?",
+        "options": [
+            "IV albumin infusion for volume expansion",
+            "Diuretic therapy with careful monitoring",
+            "Paracentesis for symptomatic relief",
+            "Oxygen therapy and respiratory support",
+            "Fluid restriction alone as management"
+        ],
+        "correct": 1,
+        "explanation": "Diuretic therapy with careful monitoring is the mainstay of managing symptomatic edema in nephrotic syndrome. Monitoring for electrolyte imbalances is essential."
+    },
+
+    // ==================== FAMILY MEDICINE (MCQs 16-25) ====================
+
+    // Q16 - Theory (Correct: B) - Acute Renal
+    {
+        "id": 16,
+        "question": "A 45-year-old man presents with fever, flank pain, and dysuria. Urinalysis shows WBC casts. Which antibiotic is most appropriate for this patient?",
+        "options": [
+            "Ciprofloxacin for gram-negative coverage",
+            "Cephalosporin for acute pyelonephritis",
+            "Nitrofurantoin for lower UTI",
+            "Trimethoprim-sulfamethoxazole for broad coverage",
+            "Amoxicillin for enterococcal coverage"
+        ],
+        "correct": 1,
+        "explanation": "Cephalosporins are appropriate for acute pyelonephritis, providing coverage against common uropathogens including E. coli. Local resistance patterns should guide selection."
+    },
+
+    // Q17 - Theory (Correct: B) - Renal Red Flags
+    {
+        "id": 17,
+        "question": "A 60-year-old diabetic woman has creatinine rise from 1.0 to 2.2 mg/dL over 2 months. Which is the most important red flag?",
+        "options": [
+            "Creatinine rise of 1.2 mg/dL over 2 months",
+            "Rapidly rising creatinine with oliguria",
+            "Proteinuria of 2 g/24 hours",
+            "Microscopic hematuria with normal function",
+            "Blood pressure of 145/90 mmHg"
+        ],
+        "correct": 1,
+        "explanation": "Rapidly rising creatinine with oliguria indicates acute kidney injury requiring urgent evaluation. This pattern suggests acute tubular necrosis or prerenal azotemia."
+    },
+
+    // Q18 - Theory (Correct: E) - Menstrual Disorders
+    {
+        "id": 18,
+        "question": "A 35-year-old woman with completed family presents with heavy menstrual bleeding causing anemia. Which is the definitive surgical option?",
+        "options": [
+            "Myomectomy for fibroid removal",
+            "Endometrial ablation for bleeding control",
+            "Uterine artery embolization for fibroids",
+            "Levonorgestrel IUS for symptom control",
+            "Hysterectomy as definitive management"
+        ],
+        "correct": 4,
+        "explanation": "Hysterectomy is the definitive surgical option for heavy menstrual bleeding when fertility is no longer desired. It provides complete symptom resolution."
+    },
+
+    // Q19 - Scenario (Correct: C) - Menopause
+    {
+        "id": 19,
+        "question": "A 52-year-old woman has severe hot flashes and night sweats. She has a history of osteoporosis. Which HRT is most appropriate?",
+        "options": [
+            "Transdermal estrogen alone for vasomotor symptoms",
+            "Oral estrogen with testosterone for mood changes",
+            "Estrogen-progestin therapy for symptom control",
+            "Tibolone for vasomotor and sexual symptoms",
+            "Bazedoxifene with estrogen for combination therapy"
+        ],
+        "correct": 2,
+        "explanation": "Estrogen-progestin therapy is most effective for severe vasomotor symptoms. Progestin prevents endometrial hyperplasia in women with an intact uterus."
+    },
+
+    // Q20 - Scenario (Correct: E) - Contraception
+    {
+        "id": 20,
+        "question": "A 24-year-old woman needs emergency contraception 36 hours after unprotected sex. She has migraine with aura. Which option is safest?",
+        "options": [
+            "Combined oral contraceptive pills for emergency use",
+            "Transdermal patch for immediate administration",
+            "Vaginal ring for continuous hormone delivery",
+            "Ulipristal acetate for emergency contraception",
+            "Levonorgestrel-only emergency contraception"
+        ],
+        "correct": 4,
+        "explanation": "Levonorgestrel-only emergency contraception is safe in women with migraine with aura. It is effective up to 72 hours and has no estrogen-related risks."
+    },
+
+    // Q21 - Theory (Correct: B) - Vaginal Discharge
+    {
+        "id": 21,
+        "question": "A 28-year-old woman has thick, curd-like vaginal discharge with itching. What is the most appropriate treatment?",
+        "options": [
+            "Metronidazole 500 mg twice daily for 7 days",
+            "Fluconazole 150 mg as a single dose",
+            "Clindamycin cream for 7 days",
+            "Azithromycin 1 g as a single dose",
+            "Ceftriaxone 250 mg intramuscular injection"
+        ],
+        "correct": 1,
+        "explanation": "Fluconazole 150 mg as a single oral dose is the standard treatment for uncomplicated vulvovaginal candidiasis, providing rapid symptom relief."
+    },
+
+    // Q22 - Theory (Correct: D) - STDs
+    {
+        "id": 22,
+        "question": "A 26-year-old woman has chlamydia confirmed by NAAT. Which is the most appropriate treatment regimen?",
+        "options": [
+            "Doxycycline 100 mg twice daily for 7 days",
+            "Azithromycin 1 g as a single dose",
+            "Erythromycin 500 mg four times daily for 7 days",
+            "Ofloxacin 300 mg twice daily for 7 days",
+            "All of the above are appropriate options"
+        ],
+        "correct": 3,
+        "explanation": "Ofloxacin 300 mg twice daily for 7 days is an appropriate alternative treatment for chlamydia. Doxycycline and azithromycin are also acceptable options."
+    },
+
+    // Q23 - Scenario (Correct: A) - Acute Renal
+    {
+        "id": 23,
+        "question": "A 70-year-old man with diabetes has acute oliguria and confusion. Creatinine is 5.0 mg/dL, potassium 7.0 mEq/L. What is the most important immediate action?",
+        "options": [
+            "Emergency referral for hemodialysis due to uremia",
+            "IV fluid resuscitation for renal perfusion",
+            "Calcium gluconate for cardiac protection",
+            "Insulin and glucose for potassium management",
+            "Diuretic therapy for volume overload"
+        ],
+        "correct": 0,
+        "explanation": "Severe uremia with hyperkalemia and metabolic acidosis requires emergency referral for hemodialysis. This is a life-threatening presentation requiring immediate intervention."
+    },
+
+    // Q24 - Theory (Correct: E) - Menopause
+    {
+        "id": 24,
+        "question": "A 50-year-old woman with breast cancer history has severe hot flashes. Which non-hormonal option is most appropriate?",
+        "options": [
+            "Combined oral contraceptive pills",
+            "Tibolone for symptom control",
+            "Estrogen therapy for vasomotor symptoms",
+            "Estrogen-progestin therapy for symptom control",
+            "SSRI therapy for vasomotor symptom reduction"
+        ],
+        "correct": 4,
+        "explanation": "SSRI therapy is a non-hormonal option for managing vasomotor symptoms in women with breast cancer history. SSRIs reduce hot flashes without estrogen risks."
+    },
+
+    // Q25 - Scenario (Correct: C) - Contraception
+    {
+        "id": 25,
+        "question": "A 30-year-old woman with PID history requests long-term contraception. She does not desire future fertility. Which method is most appropriate?",
+        "options": [
+            "Combined oral contraceptive pills",
+            "Progestin-only pill for safety",
+            "Copper IUD for long-term use",
+            "Depot medroxyprogesterone for continuous contraception",
+            "Transdermal patch for consistent delivery"
+        ],
+        "correct": 2,
+        "explanation": "Copper IUD provides long-term contraception without hormones, safe for women who do not desire future fertility regardless of PID history."
+    }
+,
+
+    // ==================== PEDIATRICS (MCQs 1-15) ====================
+
+    // Q1 - Scenario (Correct: A) - ApGN
+    {
+        "id": 1,
+        "question": "A 6-year-old boy presents with smoky-colored urine, periorbital edema, and hypertension. He had a pharyngeal infection 12 days ago. His C3 complement level is low, and ASO titer is elevated. Which of the following is the most appropriate initial management for this patient's hypertension?",
+        "options": [
+            "Fluid restriction and loop diuretics to reduce volume overload",
+            "Calcium channel blockers as first-line antihypertensive therapy",
+            "ACE inhibitors for blood pressure control and proteinuria reduction",
+            "Beta-blockers for hypertension and cardiac protection",
+            "Angiotensin receptor blockers for renal protection"
+        ],
+        "correct": 0,
+        "explanation": "Fluid restriction and loop diuretics are the mainstay of hypertension management in acute post-streptococcal glomerulonephritis, as hypertension is primarily volume-dependent."
+    },
+
+    // Q2 - Scenario (Correct: D) - Nephrotic Syndrome
+    {
+        "id": 2,
+        "question": "A 3-year-old boy presents with periorbital and pedal edema, ascites, and frothy urine. His serum albumin is 1.6 g/dL, and urine protein excretion is 4.5 g/24 hours. Which of the following is the most appropriate initial management strategy?",
+        "options": [
+            "Cyclosporine therapy for immunosuppression",
+            "ACE inhibitors for proteinuria reduction",
+            "IV albumin infusion for edema management",
+            "Corticosteroid therapy for induction of remission",
+            "Diuretic therapy for symptomatic edema relief"
+        ],
+        "correct": 3,
+        "explanation": "Corticosteroid therapy is the first-line treatment for childhood nephrotic syndrome, with prednisolone being the drug of choice for induction of remission."
+    },
+
+    // Q3 - Theory (Correct: D) - UTI
+    {
+        "id": 3,
+        "question": "A 5-year-old girl with a history of recurrent UTIs is being evaluated. Which of the following is the most important risk factor for recurrent urinary tract infections in this age group?",
+        "options": [
+            "Poor perineal hygiene practices",
+            "Constipation and encopresis",
+            "High fluid intake and frequent voiding",
+            "Vesicoureteral reflux and anatomical abnormalities",
+            "Immunodeficiency and chronic illness"
+        ],
+        "correct": 3,
+        "explanation": "Vesicoureteral reflux is the most important risk factor for recurrent UTIs in children, predisposing to ascending infection and renal scarring."
+    },
+
+    // Q4 - Scenario (Correct: A) - Short Stature
+    {
+        "id": 4,
+        "question": "A 10-year-old boy is brought to the clinic because of short stature. His height is below the 3rd percentile, and growth velocity is 3.2 cm/year. Bone age is delayed by 4 years. Which of the following is the most appropriate diagnostic test to confirm the suspected diagnosis?",
+        "options": [
+            "Growth hormone stimulation test with arginine and clonidine",
+            "Serum IGF-1 and IGFBP-3 levels for screening",
+            "MRI of the pituitary gland for structural evaluation",
+            "Karyotype analysis to rule out Turner syndrome",
+            "Thyroid function tests to rule out hypothyroidism"
+        ],
+        "correct": 0,
+        "explanation": "Growth hormone stimulation testing is the gold standard for diagnosing growth hormone deficiency, with a peak GH response below 10 ng/mL confirming the diagnosis."
+    },
+
+    // Q5 - Scenario (Correct: D) - Congenital Hypothyroidism
+    {
+        "id": 5,
+        "question": "A newborn screening result shows TSH of 60 mIU/L and free T4 of 0.3 ng/dL. The infant appears clinically well. Which of the following is the most appropriate immediate management?",
+        "options": [
+            "Repeat the newborn screening in 2 weeks",
+            "Schedule a thyroid ultrasound for evaluation",
+            "Perform a radioactive iodine uptake scan",
+            "Initiate levothyroxine therapy at 10-15 mcg/kg/day",
+            "Consult a pediatric endocrinologist for evaluation"
+        ],
+        "correct": 3,
+        "explanation": "Levothyroxine therapy should be initiated immediately at 10-15 mcg/kg/day to prevent irreversible neurodevelopmental impairment associated with congenital hypothyroidism."
+    },
+
+    // Q6 - Scenario (Correct: A) - Type 1 Diabetes
+    {
+        "id": 6,
+        "question": "A 14-year-old girl presents with a 4-week history of polyuria, polydipsia, and 6 kg weight loss. Her random blood glucose is 400 mg/dL, and urine ketones are strongly positive. Which of the following is the most appropriate acute management?",
+        "options": [
+            "IV fluids and insulin therapy in the emergency department",
+            "Subcutaneous insulin at home with close monitoring",
+            "Oral hypoglycemic agents for glycemic control",
+            "Dietary modification and exercise therapy",
+            "Metformin therapy for weight management"
+        ],
+        "correct": 0,
+        "explanation": "Diabetic ketoacidosis requires IV fluids and insulin therapy in a hospital setting to prevent complications such as cerebral edema and to safely normalize blood glucose."
+    },
+
+    // Q7 - Theory (Correct: D) - ApGN
+    {
+        "id": 7,
+        "question": "A 7-year-old boy with post-streptococcal glomerulonephritis has persistent proteinuria and hypertension 8 weeks after presentation. Which of the following is the most appropriate next step in management?",
+        "options": [
+            "Continue supportive care for 3-6 months",
+            "Start ACE inhibitor therapy for proteinuria",
+            "Referral to pediatric nephrologist for evaluation",
+            "Perform renal biopsy to assess for underlying pathology",
+            "Increase diuretic therapy for blood pressure control"
+        ],
+        "correct": 3,
+        "explanation": "Persistent abnormalities beyond 6 weeks suggest underlying pathology such as membranoproliferative GN, requiring renal biopsy for definitive diagnosis."
+    },
+
+    // Q8 - Theory (Correct: A) - Nephrotic Syndrome
+    {
+        "id": 8,
+        "question": "A 4-year-old child with steroid-sensitive nephrotic syndrome develops a relapse 5 months after stopping steroids. Which of the following is the most appropriate treatment for this relapse?",
+        "options": [
+            "Repeat course of prednisolone at 2 mg/kg/day until remission",
+            "Cyclosporine therapy as a steroid-sparing agent",
+            "Rituximab therapy for B-cell depletion",
+            "Mycophenolate mofetil for immune modulation",
+            "Cyclophosphamide for refractory disease"
+        ],
+        "correct": 0,
+        "explanation": "Relapses in steroid-sensitive nephrotic syndrome are treated with a repeat course of prednisolone until remission is achieved, followed by gradual tapering."
+    },
+
+    // Q9 - Scenario (Correct: C) - UTI
+    {
+        "id": 9,
+        "question": "A 5-month-old male infant presents with fever, irritability, and poor feeding. Urine culture grows E. coli. Which of the following is the most appropriate imaging study to evaluate for renal scarring?",
+        "options": [
+            "Renal ultrasound for anatomical assessment",
+            "Voiding cystourethrogram for reflux detection",
+            "DMSA scan for renal cortical scarring",
+            "MRI of the abdomen for structural abnormalities",
+            "CT scan for urinary calculi evaluation"
+        ],
+        "correct": 2,
+        "explanation": "DMSA scan is the gold standard for detecting renal scarring following pyelonephritis, identifying functional renal tissue loss and cortical defects."
+    },
+
+    // Q10 - Theory (Correct: C) - Short Stature
+    {
+        "id": 10,
+        "question": "A 7-year-old boy on growth hormone therapy for GH deficiency is being monitored. Which of the following is the most important parameter to assess treatment response?",
+        "options": [
+            "Bone age advancement every 6-12 months",
+            "IGF-1 levels every 3-6 months",
+            "Growth velocity every 3-6 months",
+            "Blood pressure monitoring at each visit",
+            "Thyroid function tests annually"
+        ],
+        "correct": 2,
+        "explanation": "Growth velocity is the most important indicator of treatment response, with an increase of 2-3 cm/year during the first year confirming adequate response."
+    },
+
+    // Q11 - Theory (Correct: E) - Congenital Hypothyroidism
+    {
+        "id": 11,
+        "question": "A 4-month-old infant with congenital hypothyroidism is on levothyroxine therapy. Which of the following is the most important reason for frequent monitoring during the first year of life?",
+        "options": [
+            "To adjust the dose based on weight gain",
+            "To prevent overtreatment complications",
+            "To ensure normal neurodevelopmental outcome",
+            "To monitor for adverse drug reactions",
+            "All of the above are important considerations"
+        ],
+        "correct": 4,
+        "explanation": "All of the above are important reasons for frequent monitoring, as proper dosing ensures normal neurodevelopment and prevents complications."
+    },
+
+    // Q12 - Theory (Correct: B) - Type 1 Diabetes
+    {
+        "id": 12,
+        "question": "A 15-year-old girl with type 1 diabetes presents with HbA1c of 9.0%. Which of the following screening tests is most appropriate at this visit?",
+        "options": [
+            "Complete blood count for anemia evaluation",
+            "Urine microalbumin for nephropathy screening",
+            "Liver function tests for fatty liver disease",
+            "Electrolyte panel for metabolic derangements",
+            "Vitamin D level for bone health assessment"
+        ],
+        "correct": 1,
+        "explanation": "Urine microalbumin screening is essential for early detection of diabetic nephropathy, with persistent microalbuminuria indicating early renal involvement."
+    },
+
+    // Q13 - Scenario (Correct: E) - ApGN
+    {
+        "id": 13,
+        "question": "A 5-year-old boy with post-streptococcal glomerulonephritis has oliguria of 200 mL/day, hypertension, and edema. Which of the following is the most appropriate fluid management strategy?",
+        "options": [
+            "Liberal fluid intake to maintain urine output",
+            "IV fluid resuscitation for dehydration",
+            "Diuretic therapy to reduce fluid overload",
+            "Fluid restriction to 400 mL/m²/day",
+            "Fluid restriction with careful electrolyte monitoring"
+        ],
+        "correct": 4,
+        "explanation": "Fluid restriction with careful electrolyte monitoring is essential in oliguric acute glomerulonephritis to prevent fluid overload and electrolyte disturbances."
+    },
+
+    // Q14 - Scenario (Correct: C) - UTI
+    {
+        "id": 14,
+        "question": "A 3-year-old girl with a history of febrile UTI has hydronephrosis on renal ultrasound. Which of the following is the most appropriate next step in evaluation?",
+        "options": [
+            "Repeat renal ultrasound in 3 months",
+            "Antibiotic prophylaxis for 6 months",
+            "Voiding cystourethrogram for reflux assessment",
+            "DMSA scan for renal scarring evaluation",
+            "Urodynamic studies for bladder function"
+        ],
+        "correct": 2,
+        "explanation": "VCUG is indicated to assess for vesicoureteral reflux in children with hydronephrosis following a febrile UTI, as reflux increases the risk of recurrent pyelonephritis."
+    },
+
+    // Q15 - Theory (Correct: B) - Nephrotic Syndrome
+    {
+        "id": 15,
+        "question": "A child with nephrotic syndrome develops severe ascites and respiratory distress. Which of the following is the most appropriate management for this complication?",
+        "options": [
+            "IV albumin infusion for fluid mobilization",
+            "Diuretic therapy with careful monitoring",
+            "Paracentesis for symptomatic fluid removal",
+            "Oxygen therapy and respiratory support",
+            "Fluid restriction alone as management"
+        ],
+        "correct": 1,
+        "explanation": "Diuretic therapy with careful monitoring is the mainstay of managing symptomatic edema in nephrotic syndrome, with close monitoring for electrolyte imbalances."
+    },
+
+    // ==================== FAMILY MEDICINE (MCQs 16-25) ====================
+
+    // Q16 - Theory (Correct: B) - Acute Renal
+    {
+        "id": 16,
+        "question": "A 55-year-old man presents with fever, flank pain, and dysuria. Urinalysis reveals WBC casts and leukocyte esterase. Which of the following is the most appropriate antibiotic choice for this patient?",
+        "options": [
+            "Ciprofloxacin for gram-negative coverage",
+            "Cephalosporin for acute pyelonephritis",
+            "Nitrofurantoin for lower UTI treatment",
+            "Trimethoprim-sulfamethoxazole for broad coverage",
+            "Amoxicillin for enterococcal coverage"
+        ],
+        "correct": 1,
+        "explanation": "Cephalosporins are appropriate for acute pyelonephritis, providing coverage against common uropathogens including E. coli, with local resistance patterns guiding selection."
+    },
+
+    // Q17 - Theory (Correct: B) - Renal Red Flags
+    {
+        "id": 17,
+        "question": "A 60-year-old diabetic woman has a creatinine rise from 1.0 to 2.5 mg/dL over 2 months. Which of the following is the most important red flag requiring urgent referral?",
+        "options": [
+            "Creatinine rise of 1.5 mg/dL over 2 months",
+            "Rapidly rising creatinine with oliguria",
+            "Proteinuria of 2 g/24 hours",
+            "Microscopic hematuria with normal function",
+            "Blood pressure of 145/90 mmHg"
+        ],
+        "correct": 1,
+        "explanation": "Rapidly rising creatinine with oliguria indicates acute kidney injury requiring urgent evaluation, suggesting acute tubular necrosis or prerenal azotemia."
+    },
+
+    // Q18 - Theory (Correct: E) - Menstrual Disorders
+    {
+        "id": 18,
+        "question": "A 38-year-old woman with completed family presents with heavy menstrual bleeding causing iron deficiency anemia. Which of the following is the definitive surgical option for this patient?",
+        "options": [
+            "Myomectomy for fibroid removal",
+            "Endometrial ablation for bleeding control",
+            "Uterine artery embolization for fibroids",
+            "Levonorgestrel IUS for symptom control",
+            "Hysterectomy for definitive management"
+        ],
+        "correct": 4,
+        "explanation": "Hysterectomy is the definitive surgical option for heavy menstrual bleeding when fertility is no longer desired, providing complete symptom resolution."
+    },
+
+    // Q19 - Scenario (Correct: C) - Menopause
+    {
+        "id": 19,
+        "question": "A 53-year-old woman presents with severe hot flashes, night sweats, and mood changes. She has a history of osteoporosis. Which of the following is the most appropriate hormone replacement therapy?",
+        "options": [
+            "Transdermal estrogen alone for vasomotor symptoms",
+            "Oral estrogen with testosterone for mood changes",
+            "Estrogen-progestin therapy for symptom control",
+            "Tibolone for vasomotor and sexual symptoms",
+            "Bazedoxifene with estrogen for combination therapy"
+        ],
+        "correct": 2,
+        "explanation": "Estrogen-progestin therapy is the most effective treatment for severe vasomotor symptoms, with progestin added to prevent endometrial hyperplasia."
+    },
+
+    // Q20 - Scenario (Correct: E) - Contraception
+    {
+        "id": 20,
+        "question": "A 26-year-old woman requests emergency contraception 48 hours after unprotected intercourse. She has a history of migraine with aura. Which of the following is the safest emergency contraceptive option?",
+        "options": [
+            "Combined oral contraceptive pills for emergency use",
+            "Transdermal patch for immediate administration",
+            "Vaginal ring for continuous hormone delivery",
+            "Ulipristal acetate for emergency contraception",
+            "Levonorgestrel-only emergency contraception"
+        ],
+        "correct": 4,
+        "explanation": "Levonorgestrel-only emergency contraception is safe in women with migraine with aura, as it is effective up to 72 hours and has no estrogen-related risks."
+    },
+
+    // Q21 - Theory (Correct: B) - Vaginal Discharge
+    {
+        "id": 21,
+        "question": "A 30-year-old woman presents with thick, curd-like vaginal discharge, itching, and dyspareunia. Which of the following is the most appropriate treatment for this condition?",
+        "options": [
+            "Metronidazole 500 mg twice daily for 7 days",
+            "Fluconazole 150 mg as a single oral dose",
+            "Clindamycin cream for 7 days",
+            "Azithromycin 1 g as a single oral dose",
+            "Ceftriaxone 250 mg intramuscular injection"
+        ],
+        "correct": 1,
+        "explanation": "Fluconazole 150 mg as a single oral dose is the standard treatment for uncomplicated vulvovaginal candidiasis, providing rapid symptom relief."
+    },
+
+    // Q22 - Theory (Correct: D) - STDs
+    {
+        "id": 22,
+        "question": "A 22-year-old woman has Chlamydia trachomatis confirmed by NAAT. Which of the following is the most appropriate treatment regimen?",
+        "options": [
+            "Doxycycline 100 mg twice daily for 7 days",
+            "Azithromycin 1 g as a single oral dose",
+            "Erythromycin 500 mg four times daily for 7 days",
+            "Ofloxacin 300 mg twice daily for 7 days",
+            "All of the above are appropriate options"
+        ],
+        "correct": 3,
+        "explanation": "Ofloxacin 300 mg twice daily for 7 days is an appropriate alternative treatment for chlamydia, with doxycycline and azithromycin being other acceptable options."
+    },
+
+    // Q23 - Scenario (Correct: A) - Acute Renal
+    {
+        "id": 23,
+        "question": "A 68-year-old man with diabetes and hypertension presents with acute oliguria and confusion. His creatinine is 4.8 mg/dL, potassium is 6.9 mEq/L, and bicarbonate is 14 mEq/L. Which of the following is the most important immediate action?",
+        "options": [
+            "Emergency referral for hemodialysis due to uremia",
+            "IV fluid resuscitation for renal perfusion",
+            "Calcium gluconate for cardiac protection",
+            "Insulin and glucose for potassium management",
+            "Diuretic therapy for volume overload"
+        ],
+        "correct": 0,
+        "explanation": "Severe uremia with hyperkalemia and metabolic acidosis requires emergency referral for hemodialysis, as this is a life-threatening presentation."
+    },
+
+    // Q24 - Theory (Correct: E) - Menopause
+    {
+        "id": 24,
+        "question": "A 51-year-old woman with a history of breast cancer presents with severe hot flashes. Which of the following is the most appropriate non-hormonal option for managing her symptoms?",
+        "options": [
+            "Combined oral contraceptive pills",
+            "Tibolone for symptom control",
+            "Estrogen therapy for vasomotor symptoms",
+            "Estrogen-progestin therapy for symptom control",
+            "SSRI therapy for vasomotor symptom reduction"
+        ],
+        "correct": 4,
+        "explanation": "SSRI therapy is a non-hormonal option for managing vasomotor symptoms in women with a history of breast cancer, reducing hot flashes without estrogen-related risks."
+    },
+
+    // Q25 - Scenario (Correct: C) - Contraception
+    {
+        "id": 25,
+        "question": "A 29-year-old woman with a history of pelvic inflammatory disease requests long-acting contraception. She does not desire future fertility. Which of the following is the most appropriate contraceptive method?",
+        "options": [
+            "Combined oral contraceptive pills",
+            "Progestin-only pill for safety",
+            "Copper IUD for long-term use",
+            "Depot medroxyprogesterone for continuous contraception",
+            "Transdermal patch for consistent delivery"
+        ],
+        "correct": 2,
+        "explanation": "Copper IUD provides long-term contraception without hormones, and is safe for women who do not desire future fertility regardless of PID history."
+    }
+,
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+    ];
+
+    // ============================================================
+    // RENDERING ENGINE — DO NOT EDIT BELOW THIS LINE
+    // ============================================================
+
+    let userAnswers = new Array(questions.length).fill(null);
+    let submitted = false;
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function updateProgress() {
+        const answered = userAnswers.filter(a => a !== null).length;
+        const percentage = questions.length ? (answered / questions.length) * 100 : 0;
+        document.getElementById('progressText').innerHTML = `${answered}/${questions.length} Answered`;
+        document.getElementById('progressFill').style.width = percentage + '%';
+    }
+
+    function renderScorePanel(correctCount = null) {
+        const container = document.getElementById('scorePanelContainer');
+        if (!submitted) {
+            container.classList.add('hidden-panel');
+            container.innerHTML = '';
+        } else {
+            const score = correctCount !== null ? correctCount : 0;
+            container.classList.remove('hidden-panel');
+            container.innerHTML = `
+                <div class="score-title"><i class="fas fa-chart-simple"></i> Score</div>
+                <div class="score-value">${score}/${questions.length}</div>
+            `;
+        }
+    }
+
+    function renderMCQs() {
+        if (!questions.length) {
+            document.getElementById('mcqContent').innerHTML = `
+                <div style="text-align:center;padding:80px 20px;background:white;border-radius:24px;border:1px solid #cde1f0;">
+                    <i class="fas fa-book-open" style="font-size:4rem;color:#1ecbe1;margin-bottom:20px;display:block;"></i>
+                    <h3 style="font-family:'Outfit',sans-serif;color:#0a2c48;font-size:1.5rem;margin-bottom:12px;">Minor Subjects Questions</h3>
+                    <p style="color:#5a7d9a;font-size:1.05rem;max-width:500px;margin:0 auto 8px;">No MCQs loaded yet.</p>
+                    <p style="color:#7a9bb5;font-size:0.95rem;">Paste your Minor Subjects MCQs into the <strong>"questions"</strong> array in the JavaScript section.</p>
+                </div>
+            `;
+            return;
+        }
+
+        let html = '';
+        questions.forEach((q, idx) => {
+            const number = idx + 1;
+            const saved = userAnswers[idx];
+            let optionsHtml = '';
+            q.options.forEach((opt, optIdx) => {
+                let optionClass = 'option';
+                if (submitted) {
+                    if (optIdx === q.correct) optionClass += ' correct-option';
+                    else if (saved === optIdx && saved !== q.correct) optionClass += ' wrong-option';
+                    else if (saved === optIdx) optionClass += ' selected';
+                } else {
+                    if (saved === optIdx) optionClass += ' selected';
+                }
+                optionsHtml += `<div class="${optionClass}" data-q="${idx}" data-opt="${optIdx}">${String.fromCharCode(65+optIdx)}. ${escapeHtml(opt)}</div>`;
+            });
+            
+            let explClass = 'explanation-box';
+            let cardClass = '';
+            if (submitted) {
+                explClass += ' show';
+                if (saved === null) {
+                    cardClass = 'unanswered-ans';
+                } else if (saved === q.correct) {
+                    cardClass = 'correct-ans';
+                } else {
+                    cardClass = 'wrong-ans';
+                }
+            }
+            
+            html += `
+            <div class="mcq-card ${cardClass}" id="card-${idx}">
+                <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q${number}</div>
+                <div class="question-text">${escapeHtml(q.question)}</div>
+                <div class="options">${optionsHtml}</div>
+                <div class="${explClass}" id="exp-${idx}">
+                    <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+                    ${escapeHtml(q.explanation)}
+                </div>
+            </div>`;
+        });
+        
+        html += `<div class="submit-wrapper"><button id="submitBtn" class="primary-btn"><i class=""></i>Submit</button></div>`;
+        document.getElementById('mcqContent').innerHTML = html;
+        
+        const btn = document.getElementById('submitBtn');
+        if (btn) {
+            if (submitted) {
+                btn.innerHTML = '<i class=""></i>Submitted';
+                btn.classList.add('disabled-btn');
+                btn.disabled = true;
+            } else {
+                btn.onclick = function() { submitMCQs(); };
+            }
+        }
+        
+        if (!submitted) {
+            document.querySelectorAll('#mcqContent .option').forEach(opt => {
+                opt.addEventListener('click', function(e) {
+                    if (submitted) return;
+                    const qIdx = this.dataset.q;
+                    const optIdx = parseInt(this.dataset.opt);
+                    const parentOptions = this.parentElement.children;
+                    for (let el of parentOptions) {
+                        el.classList.remove('selected');
+                    }
+                    this.classList.add('selected');
+                    userAnswers[qIdx] = optIdx;
+                    updateProgress();
+                });
+            });
+        }
+    }
+
+    window.submitMCQs = function() {
+        if (submitted) return;
+        submitted = true;
+        let correctCount = 0;
+        for (let i = 0; i < questions.length; i++) {
+            if (userAnswers[i] !== null && userAnswers[i] === questions[i].correct) correctCount++;
+        }
+        renderScorePanel(correctCount);
+        renderMCQs();
+        updateProgress();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.onload = function() {
+        renderScorePanel();
+        renderMCQs();
+        updateProgress();
+    };
+</script>
+</body>
+</html>
